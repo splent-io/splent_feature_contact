@@ -1,13 +1,16 @@
 from flask import flash, redirect, render_template, request, url_for
-from flask_login import login_required
 
 from splent_io.splent_feature_contact import contact_bp
 from splent_io.splent_feature_contact.signals import (
     contact_created,
     contact_submitting,
 )
+from splent_framework.decorators.decorators import role_required
 from splent_framework.services.service_locator import service_proxy
 from splent_framework.settings.settings_schema import get_config
+
+# Only the panel's accounts read what visitors send (as in the admin dashboard).
+PANEL_ROLES = ("admin", "staff")
 
 contact_service = service_proxy("ContactService")
 
@@ -77,7 +80,7 @@ def index():
 # ADMIN — inbox
 # =====================================================================
 @contact_bp.route("/admin/contact", methods=["GET"])
-@login_required
+@role_required(*PANEL_ROLES)
 def admin_index():
     return render_template(
         "contact/admin/list.html", messages=contact_service.all_messages()
@@ -85,7 +88,7 @@ def admin_index():
 
 
 @contact_bp.route("/admin/contact/<int:message_id>/read", methods=["POST"])
-@login_required
+@role_required(*PANEL_ROLES)
 def admin_read(message_id):
     contact_service.mark_read(message_id)
     flash("Message marked as read.", "success")
@@ -93,7 +96,7 @@ def admin_read(message_id):
 
 
 @contact_bp.route("/admin/contact/<int:message_id>/delete", methods=["POST"])
-@login_required
+@role_required(*PANEL_ROLES)
 def admin_delete(message_id):
     contact_service.delete_message(message_id)
     flash("Message deleted.", "success")
