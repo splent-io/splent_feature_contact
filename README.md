@@ -25,7 +25,7 @@ The screens under `/admin/contact` open for the accounts whose role is
 `admin` or `staff`, the same pair the admin dashboard lets in. Any other
 signed-in account gets 403 and does not see the Contact link in the sidebar,
 and an anonymous visitor is sent to log in. The contact form stays open to
-everyone.
+everyone, signed in or not.
 
 There is no setting for these roles, and a refinement cannot replace the
 views that check them, because it may add routes to this feature but never
