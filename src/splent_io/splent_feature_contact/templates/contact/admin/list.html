@@ -39,7 +39,7 @@
             <strong>{{ m.name }}</strong>
             <br><span class="text-muted">{{ m.email }}</span>
           </td>
-          <td>{{ m.subject or '—' }}</td>
+          <td>{% if m.subject %}{{ m.subject }}{% else %}<span class="text-muted">{{ _('No subject') }}</span>{% endif %}</td>
           <td>{{ m.message|truncate(100, true) }}</td>
           <td>{{ m.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
           <td>

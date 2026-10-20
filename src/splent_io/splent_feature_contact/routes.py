@@ -1,4 +1,5 @@
 from flask import flash, redirect, render_template, request, url_for
+from flask_babel import gettext as _
 
 from splent_io.splent_feature_contact import contact_bp
 from splent_io.splent_feature_contact.signals import (
@@ -23,13 +24,14 @@ def index():
     if request.method == "GET":
         return render_template("contact/index.html")
 
-    # Let any listener (a captcha provider, a spam filter…) veto the submission.
-    # contact knows nothing about captchas — they connect to this signal.
+    # Let any listener (a captcha provider, a spam filter...) veto the
+    # submission. contact knows nothing about captchas. They connect to this
+    # signal.
     results = contact_submitting.send(
         None, form=request.form, remoteip=request.remote_addr
     )
-    if any(value is False for _, value in results):
-        flash("Spam check failed — please try again.", "danger")
+    if any(value is False for _receiver, value in results):
+        flash(_("Spam check failed, please try again."), "danger")
         return redirect(url_for("contact.index"))
 
     name = (request.form.get("name") or "").strip()

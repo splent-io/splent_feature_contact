@@ -100,3 +100,10 @@ msgstr "Eliminar"
 msgid "No messages yet."
 msgstr "Todavía no hay mensajes."
 
+#: src/splent_io/splent_feature_contact/templates/contact/admin/list.html:42
+msgid "No subject"
+msgstr "Sin asunto"
+
+#: src/splent_io/splent_feature_contact/routes.py:34
+msgid "Spam check failed, please try again."
+msgstr "La comprobación antispam ha fallado. Inténtalo de nuevo."
