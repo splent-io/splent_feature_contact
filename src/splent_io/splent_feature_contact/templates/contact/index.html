@@ -81,7 +81,7 @@
                 required></textarea>
     </div>
 
-    {# Captcha widget (cloudflare / recaptcha) — empty when none installed #}
+    {# Captcha widget (cloudflare / recaptcha), empty when none installed #}
     {% if captcha_widget is defined %}
       {{ captcha_script() }}
       {{ captcha_widget() }}

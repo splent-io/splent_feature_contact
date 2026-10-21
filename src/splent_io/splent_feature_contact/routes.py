@@ -17,7 +17,7 @@ contact_service = service_proxy("ContactService")
 
 
 # =====================================================================
-# PUBLIC — the contact form
+# PUBLIC, the contact form
 # =====================================================================
 @contact_bp.route("/contact", methods=["GET", "POST"])
 def index():
@@ -48,7 +48,7 @@ def index():
     )
 
     # Notify the configured recipient. The message is already saved, so a mail
-    # failure must not lose it — wrap in try/except and still flash success.
+    # failure must not lose it, so wrap in try/except and still flash success.
     mail = service_proxy("MailService")
     recipient = get_config("contact").get("recipient") or ""
     if not recipient:
@@ -79,7 +79,7 @@ def index():
 
 
 # =====================================================================
-# ADMIN — inbox
+# ADMIN, inbox
 # =====================================================================
 @contact_bp.route("/admin/contact", methods=["GET"])
 @role_required(*PANEL_ROLES)

@@ -2,7 +2,7 @@
 
 contact stays decoupled from anti-spam: it emits ``contact-submitting`` and any
 listener (a captcha provider, a spam filter…) may return False to veto the
-submission — mirroring comments' ``comment-submitting``. ``contact-created``
+submission, mirroring comments' ``comment-submitting``. ``contact-created``
 fires after a message is stored, for things like notifications or counters.
 """
 

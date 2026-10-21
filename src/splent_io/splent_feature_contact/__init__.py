@@ -22,7 +22,7 @@ def init_feature(app):
     # Public main-nav entry; surfaces only when the feature is selected.
     register_nav_item(key="contact", label="Contact", href="/contact", order=60)
 
-    # Declarative admin settings — the framework renders the panel and persists
+    # Declarative admin settings. The framework renders the panel and persists
     # the values; routes read them via get_config("contact").
     register_settings(
         "contact",

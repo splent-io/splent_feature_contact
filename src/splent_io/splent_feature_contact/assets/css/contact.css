@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════════════════
-   Public contact form — styled to match the theme via brand tokens. Loaded
+   Public contact form, styled to match the theme via brand tokens. Loaded
    through the asset registry (register_asset in init_feature), never inline or
    from a CDN. Mirrors the comments form look.
    ══════════════════════════════════════════════════════════════════════════ */
