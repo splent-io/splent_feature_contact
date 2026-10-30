@@ -60,10 +60,9 @@
                 </button>
               </form>
             {% endif %}
-            <form method="POST"
+            <form data-confirm-tone="danger" data-confirm="{{ _('Delete this message?') }}" method="POST"
                   action="{{ url_for('contact.admin_delete', message_id=m.id) }}"
-                  class="d-inline"
-                  onsubmit="return confirm('{{ _('Delete this message?') }}');">
+                  class="d-inline">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
               <button type="submit"
                       class="btn btn-sm btn-danger"
