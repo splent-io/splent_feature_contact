@@ -6,8 +6,14 @@ class ContactRepository(BaseRepository):
     def __init__(self):
         super().__init__(ContactMessage)
 
+    def newest_first(self):
+        """Every message, newest first, in an order rows cannot swap in."""
+        return ContactMessage.query.order_by(
+            ContactMessage.created_at.desc(), ContactMessage.id.desc()
+        )
+
     def all_newest_first(self) -> list[ContactMessage]:
-        return ContactMessage.query.order_by(ContactMessage.created_at.desc()).all()
+        return self.newest_first().all()
 
     def pending(self) -> list[ContactMessage]:
         return (

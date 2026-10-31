@@ -46,7 +46,7 @@ hello = { usage = "", help = "Example command, replace it with your own." }
 [tool.splent.contract.requires]
 features = []
 features_optional = ["mail"]
-env_vars = []
+env_vars = ["CONTACT_MAX_PER_HOUR"]
 signals  = []
 
 [tool.splent.contract.extensible]
@@ -55,3 +55,9 @@ templates = ["contact/admin/list.html", "contact/index.html"]
 models    = ["ContactMessage"]
 hooks     = ["contact.map", "layout.authenticated_sidebar"]
 routes    = true
+
+[tool.splent.config]
+CONTACT_MAX_PER_HOUR = 5
+
+[tool.splent.config_schema]
+CONTACT_MAX_PER_HOUR = { type = "int", min = 0, bind = "deploy", help = "Messages one address may send an hour. 0 for no limit." }

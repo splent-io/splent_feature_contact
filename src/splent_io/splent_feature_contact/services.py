@@ -11,6 +11,12 @@ class ContactService(BaseService):
         """Every message, newest first."""
         return self.repository.all_newest_first()
 
+    def messages_page(self):
+        """The page of messages the request asks for, newest first."""
+        from splent_framework.pages import page_of
+
+        return page_of(self.repository.newest_first())
+
     def pending_count(self) -> int:
         """How many messages are still unread (for the sidebar badge)."""
         return ContactMessage.query.filter_by(read=False).count()

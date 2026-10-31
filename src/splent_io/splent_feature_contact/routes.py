@@ -2,18 +2,21 @@ from flask import flash, redirect, render_template, request, url_for
 from flask_babel import gettext as _
 
 from splent_io.splent_feature_contact import contact_bp
-from splent_io.splent_feature_contact.signals import (
-    contact_created,
-    contact_submitting,
-)
+from splent_io.splent_feature_contact.signals import contact_created
 from splent_framework.decorators.decorators import role_required
+from splent_framework.guard import RATE_LIMITED, form_guard
+from splent_framework.roles import PANEL_ROLES
 from splent_framework.services.service_locator import service_proxy
 from splent_framework.settings.settings_schema import get_config
 
-# Only the panel's accounts read what visitors send (as in the admin dashboard).
-PANEL_ROLES = ("admin", "staff")
 
 contact_service = service_proxy("ContactService")
+
+# Messages one address may send an hour (CONTACT_MAX_PER_HOUR), and the veto
+# of contact-submitting, the signal a captcha listens to.
+contact_guard = form_guard(
+    "contact", "splent_feature_contact", per_address=5, setting="CONTACT_MAX_PER_HOUR"
+)
 
 
 # =====================================================================
@@ -24,14 +27,12 @@ def index():
     if request.method == "GET":
         return render_template("contact/index.html")
 
-    # Let any listener (a captcha provider, a spam filter...) veto the
-    # submission. contact knows nothing about captchas. They connect to this
-    # signal.
-    results = contact_submitting.send(
-        None, form=request.form, remoteip=request.remote_addr
-    )
-    if any(value is False for _receiver, value in results):
-        flash(_("Spam check failed, please try again."), "danger")
+    refused = contact_guard.check()
+    if refused:
+        if refused.reason == RATE_LIMITED:
+            flash(_("Too many messages from this address. Try again later."), "danger")
+        else:
+            flash(_("Spam check failed, please try again."), "danger")
         return redirect(url_for("contact.index"))
 
     name = (request.form.get("name") or "").strip()
@@ -40,7 +41,7 @@ def index():
     message = (request.form.get("message") or "").strip()
 
     if not (name and email and message):
-        flash("Name, email and message are required.", "danger")
+        flash(_("Name, email and message are required."), "danger")
         return redirect(url_for("contact.index"))
 
     contact_message = contact_service.create_message(
@@ -84,16 +85,15 @@ def index():
 @contact_bp.route("/admin/contact", methods=["GET"])
 @role_required(*PANEL_ROLES)
 def admin_index():
-    return render_template(
-        "contact/admin/list.html", messages=contact_service.all_messages()
-    )
+    page = contact_service.messages_page()
+    return render_template("contact/admin/list.html", messages=page.items, page=page)
 
 
 @contact_bp.route("/admin/contact/<int:message_id>/read", methods=["POST"])
 @role_required(*PANEL_ROLES)
 def admin_read(message_id):
     contact_service.mark_read(message_id)
-    flash("Message marked as read.", "success")
+    flash(_("Message marked as read."), "success")
     return redirect(url_for("contact.admin_index"))
 
 
@@ -101,5 +101,5 @@ def admin_read(message_id):
 @role_required(*PANEL_ROLES)
 def admin_delete(message_id):
     contact_service.delete_message(message_id)
-    flash("Message deleted.", "success")
+    flash(_("Message deleted."), "success")
     return redirect(url_for("contact.admin_index"))
