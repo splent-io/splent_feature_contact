@@ -8,7 +8,7 @@
 {% endblock %}
 
 {% block head %}
-<style>
+<style nonce="{{ csp_nonce() }}">
     /* Form on the left, whatever fills the contact.map slot on the right;
        one column on narrow screens. */
     .contact-layout {
