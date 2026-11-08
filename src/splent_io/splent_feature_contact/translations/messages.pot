@@ -1,0 +1,125 @@
+# Translations template for PROJECT.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-10-31 18:14+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: src/splent_io/splent_feature_contact/routes.py:33
+msgid "Too many messages from this address. Try again later."
+msgstr ""
+
+#: src/splent_io/splent_feature_contact/routes.py:35
+msgid "Spam check failed, please try again."
+msgstr ""
+
+#: src/splent_io/splent_feature_contact/routes.py:44
+msgid "Name, email and message are required."
+msgstr ""
+
+#: src/splent_io/splent_feature_contact/routes.py:96
+msgid "Message marked as read."
+msgstr ""
+
+#: src/splent_io/splent_feature_contact/routes.py:104
+msgid "Message deleted."
+msgstr ""
+
+#: src/splent_io/splent_feature_contact/templates/contact/admin/list.html:3
+#: src/splent_io/splent_feature_contact/templates/contact/admin/list.html:9
+#: src/splent_io/splent_feature_contact/templates/contact/index.html:3
+#: src/splent_io/splent_feature_contact/templates/contact/index.html:6
+msgid "Contact"
+msgstr ""
+
+#: src/splent_io/splent_feature_contact/templates/contact/index.html:6
+msgid "Get in touch"
+msgstr ""
+
+#: src/splent_io/splent_feature_contact/templates/contact/index.html:7
+msgid "Send us a message and we will get back to you."
+msgstr ""
+
+#: src/splent_io/splent_feature_contact/templates/contact/index.html:50
+msgid "Name"
+msgstr ""
+
+#: src/splent_io/splent_feature_contact/templates/contact/index.html:59
+msgid "Email"
+msgstr ""
+
+#: src/splent_io/splent_feature_contact/templates/contact/admin/list.html:28
+#: src/splent_io/splent_feature_contact/templates/contact/index.html:68
+msgid "Subject"
+msgstr ""
+
+#: src/splent_io/splent_feature_contact/templates/contact/admin/list.html:29
+#: src/splent_io/splent_feature_contact/templates/contact/index.html:76
+msgid "Message"
+msgstr ""
+
+#: src/splent_io/splent_feature_contact/templates/contact/index.html:91
+msgid "Send message"
+msgstr ""
+
+#: src/splent_io/splent_feature_contact/templates/contact/admin/list.html:10
+msgid "Messages submitted through the contact form."
+msgstr ""
+
+#: src/splent_io/splent_feature_contact/templates/contact/admin/list.html:27
+msgid "From"
+msgstr ""
+
+#: src/splent_io/splent_feature_contact/templates/contact/admin/list.html:30
+msgid "Date"
+msgstr ""
+
+#: src/splent_io/splent_feature_contact/templates/contact/admin/list.html:31
+msgid "Status"
+msgstr ""
+
+#: src/splent_io/splent_feature_contact/templates/contact/admin/list.html:32
+msgid "Actions"
+msgstr ""
+
+#: src/splent_io/splent_feature_contact/templates/contact/admin/list.html:42
+msgid "No subject"
+msgstr ""
+
+#: src/splent_io/splent_feature_contact/templates/contact/admin/list.html:47
+msgid "read"
+msgstr ""
+
+#: src/splent_io/splent_feature_contact/templates/contact/admin/list.html:49
+msgid "unread"
+msgstr ""
+
+#: src/splent_io/splent_feature_contact/templates/contact/admin/list.html:59
+msgid "Mark read"
+msgstr ""
+
+#: src/splent_io/splent_feature_contact/templates/contact/admin/list.html:63
+msgid "Delete this message?"
+msgstr ""
+
+#: src/splent_io/splent_feature_contact/templates/contact/admin/list.html:69
+#: src/splent_io/splent_feature_contact/templates/contact/admin/list.html:70
+msgid "Delete"
+msgstr ""
+
+#: src/splent_io/splent_feature_contact/templates/contact/admin/list.html:85
+msgid "No messages yet."
+msgstr ""
+
