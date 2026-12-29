@@ -51,6 +51,7 @@
       <input type="text"
              id="contact-name"
              name="name"
+             value="{{ request.form.get('name', '') }}"
              class="form-control"
              required>
     </div>
@@ -60,6 +61,7 @@
       <input type="email"
              id="contact-email"
              name="email"
+             value="{{ request.form.get('email', '') }}"
              class="form-control"
              required>
     </div>
@@ -69,6 +71,7 @@
       <input type="text"
              id="contact-subject"
              name="subject"
+             value="{{ request.form.get('subject', '') }}"
              class="form-control">
     </div>
 
@@ -78,7 +81,7 @@
                 name="message"
                 class="form-control"
                 rows="6"
-                required></textarea>
+                required>{{ request.form.get('message', '') }}</textarea>
     </div>
 
     {# Captcha widget (cloudflare / recaptcha), empty when none installed #}

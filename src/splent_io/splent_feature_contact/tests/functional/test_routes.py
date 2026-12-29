@@ -35,3 +35,37 @@ def test_an_address_past_its_budget_is_told_to_wait(test_client, test_app):
     finally:
         test_app.config.pop("CONTACT_MAX_PER_HOUR", None)
         contact_guard.throttle.reset()
+
+
+def test_a_refused_form_comes_back_as_it_was_filled(test_client, monkeypatch):
+    """A captcha that failed answered with an empty form."""
+    from splent_framework.guard import NOT_VERIFIED, Refused
+
+    from splent_io.splent_feature_contact import routes
+
+    monkeypatch.setattr(
+        routes.contact_guard, "check", lambda *args, **kw: Refused(NOT_VERIFIED)
+    )
+    response = test_client.post(
+        "/contact",
+        data={
+            "name": "Ana",
+            "email": "ana@example.com",
+            "subject": 'A "quoted" one',
+            "message": "Three paragraphs </textarea><b>",
+        },
+    )
+
+    page = response.get_data(as_text=True)
+    assert response.status_code == 400
+    assert "alert-danger" in page
+    assert 'value="Ana"' in page
+    assert 'value="ana@example.com"' in page
+    assert "A &#34;quoted&#34; one" in page
+    assert "Three paragraphs &lt;/textarea&gt;&lt;b&gt;</textarea>" in page
+
+
+def test_a_form_nobody_has_sent_is_empty(test_client):
+    page = test_client.get("/contact").get_data(as_text=True)
+    assert 'name="email"' in page
+    assert "None" not in page.split("<form", 1)[1].split("</form>")[0]

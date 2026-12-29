@@ -12,6 +12,13 @@ from splent_framework.settings.settings_schema import get_config
 
 contact_service = service_proxy("ContactService")
 
+
+def _again(message, status):
+    """The form as the visitor filled it, with what is wrong."""
+    flash(message, "danger")
+    return render_template("contact/index.html"), status
+
+
 # Messages one address may send an hour (CONTACT_MAX_PER_HOUR), and the veto
 # of contact-submitting, the signal a captcha listens to.
 contact_guard = form_guard(
@@ -30,10 +37,10 @@ def index():
     refused = contact_guard.check()
     if refused:
         if refused.reason == RATE_LIMITED:
-            flash(_("Too many messages from this address. Try again later."), "danger")
-        else:
-            flash(_("Spam check failed, please try again."), "danger")
-        return redirect(url_for("contact.index"))
+            return _again(
+                _("Too many messages from this address. Try again later."), 429
+            )
+        return _again(_("Spam check failed, please try again."), 400)
 
     name = (request.form.get("name") or "").strip()
     email = (request.form.get("email") or "").strip()
@@ -41,8 +48,7 @@ def index():
     message = (request.form.get("message") or "").strip()
 
     if not (name and email and message):
-        flash(_("Name, email and message are required."), "danger")
-        return redirect(url_for("contact.index"))
+        return _again(_("Name, email and message are required."), 400)
 
     contact_message = contact_service.create_message(
         name=name, email=email, subject=subject, message=message
