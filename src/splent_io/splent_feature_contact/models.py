@@ -1,5 +1,4 @@
-from datetime import datetime
-
+from splent_framework.dates import utcnow
 from splent_framework.db import db
 
 
@@ -17,7 +16,7 @@ class ContactMessage(db.Model):
     email = db.Column(db.String(255), nullable=False)
     subject = db.Column(db.String(255), default="")
     message = db.Column(db.Text, nullable=False)
-    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    created_at = db.Column(db.DateTime, default=utcnow)
     read = db.Column(db.Boolean, default=False, index=True)
 
     def __repr__(self):

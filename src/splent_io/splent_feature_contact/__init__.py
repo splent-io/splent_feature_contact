@@ -44,7 +44,3 @@ def init_feature(app):
         ],
         icon="mail",
     )
-
-
-def inject_context_vars(app):
-    return {}
