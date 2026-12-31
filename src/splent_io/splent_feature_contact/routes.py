@@ -5,6 +5,7 @@ from splent_io.splent_feature_contact import contact_bp
 from splent_io.splent_feature_contact.signals import contact_created
 from splent_framework.decorators.decorators import role_required
 from splent_framework.guard import RATE_LIMITED, form_guard
+from splent_framework.pages import page_of
 from splent_framework.roles import PANEL_ROLES
 from splent_framework.services.service_locator import service_proxy
 from splent_framework.settings.settings_schema import get_config
@@ -53,29 +54,7 @@ def index():
     contact_message = contact_service.create_message(
         name=name, email=email, subject=subject, message=message
     )
-
-    # Notify the configured recipient. The message is already saved, so a mail
-    # failure must not lose it, so wrap in try/except and still flash success.
-    mail = service_proxy("MailService")
-    recipient = get_config("contact").get("recipient") or ""
-    if not recipient:
-        try:
-            recipient = mail.from_address()
-        except Exception:
-            recipient = None
-
-    body = f"Name: {name}\nEmail: {email}\nSubject: {subject}\n\n{message}\n"
-    if recipient:
-        try:
-            mail.send(
-                to=recipient,
-                subject="[Contact] " + (subject or "(no subject)"),
-                body=body,
-                reply_to=email,
-            )
-        except Exception:
-            pass
-
+    contact_service.notify(contact_message)
     contact_created.send(None, message=contact_message)
 
     success = get_config("contact").get("success_message") or (
@@ -91,7 +70,7 @@ def index():
 @contact_bp.route("/admin/contact", methods=["GET"])
 @role_required(*PANEL_ROLES)
 def admin_index():
-    page = contact_service.messages_page()
+    page = page_of(contact_service.messages_newest_first())
     return render_template("contact/admin/list.html", messages=page.items, page=page)
 
 

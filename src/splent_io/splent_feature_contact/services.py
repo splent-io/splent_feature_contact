@@ -1,6 +1,7 @@
-from splent_io.splent_feature_contact.models import ContactMessage
 from splent_io.splent_feature_contact.repositories import ContactRepository
 from splent_framework.services.BaseService import BaseService
+from splent_framework.services.service_locator import service_proxy
+from splent_framework.settings.settings_schema import get_config
 
 
 class ContactService(BaseService):
@@ -11,15 +12,13 @@ class ContactService(BaseService):
         """Every message, newest first."""
         return self.repository.all_newest_first()
 
-    def messages_page(self):
-        """The page of messages the request asks for, newest first."""
-        from splent_framework.pages import page_of
-
-        return page_of(self.repository.newest_first())
+    def messages_newest_first(self):
+        """The query of every message, for a screen to page."""
+        return self.repository.newest_first()
 
     def pending_count(self) -> int:
         """How many messages are still unread (for the sidebar badge)."""
-        return ContactMessage.query.filter_by(read=False).count()
+        return self.repository.count_pending()
 
     def create_message(self, name, email, subject, message):
         """Persist a submitted contact message and return it."""
@@ -30,6 +29,33 @@ class ContactService(BaseService):
             message=message,
             read=False,
         )
+
+    def notify(self, message):
+        """Mail a message to the configured recipient, or to the address the
+        site sends from. It is already saved, so a mail that fails must not
+        lose it."""
+        mail = service_proxy("MailService")
+        recipient = get_config("contact").get("recipient") or ""
+        if not recipient:
+            try:
+                recipient = mail.from_address()
+            except Exception:
+                recipient = None
+        if not recipient:
+            return
+        body = (
+            f"Name: {message.name}\nEmail: {message.email}\n"
+            f"Subject: {message.subject}\n\n{message.message}\n"
+        )
+        try:
+            mail.send(
+                to=recipient,
+                subject="[Contact] " + (message.subject or "(no subject)"),
+                body=body,
+                reply_to=message.email,
+            )
+        except Exception:
+            pass
 
     def mark_read(self, message_id):
         """Flag a message as read."""

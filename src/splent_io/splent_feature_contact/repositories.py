@@ -21,3 +21,6 @@ class ContactRepository(BaseRepository):
             .order_by(ContactMessage.created_at.desc())
             .all()
         )
+
+    def count_pending(self) -> int:
+        return ContactMessage.query.filter_by(read=False).count()
